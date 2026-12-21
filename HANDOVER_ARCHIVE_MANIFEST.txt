@@ -1,0 +1,64 @@
+AquaRoute source handover archive
+Generated: 2026-12-22
+
+ROOT DOCUMENTS
+- AQUAROUTE_HANDOVER.md
+- BRANCH_COMPARISON.md
+- HANDOVER_ARCHIVE_MANIFEST.txt
+- handover/testdata/  (Seliger MRP copied from 80e9a27 via git show)
+
+PRIMARY SNAPSHOT  current-e42/
+- Git ref: d2cb7f882e90cacfb70c1e4e909c054d7df59feb
+- Branch: cursor/aquaroute-e42-routing-candidates-eb0a
+- Frontend + water-data/PostGIS through water.routing_candidates
+- Does NOT contain Water Router research, WRG mesh, or E4.3+ views
+
+STABLE WATER ROUTER  stable-water-router-80e9a27/
+- Git ref: 80e9a276b8420e25a143c02f762eeae8127c0ccd
+- Branch: origin/cursor/water-router-open-los-eb0a
+- Last visually/unit-test stable geometry
+- origin/cursor/water-router-shore-block-eb0a 66c0b02 is the revert
+  record whose resulting tree matches this snapshot for PR #102 files
+- Do NOT use 3b583ca (strict Goal LoS) — topology chaos
+
+POSTGIS WATERGRAPH  postgis-watergraph-5e84207/
+- Git ref: 5e84207
+- Branch: origin/cursor/aquaroute-e9-wg-integration-pilot-eb0a
+- E4.3–E9 views, safety, Dijkstra, NAVIGABLE semantics, hybrid export
+- Sideline Belomor terminal bind: 1d40f18 (not a separate zip tree)
+
+WRG DEMO  wrg-demo-9aad3ca/
+- Git ref: 9aad3ca
+- Branch: origin/cursor/wrg-demo-endpoint-bind-eb0a
+- Physical CDT/funnel demo UI; no Seliger Water Router fixture
+
+SELIGER TESTDATA  handover/testdata/
+- seliger_store.json.gz (424497 B, blob d3f56ffa)
+- seliger-water-router.geojson (6 golden routes)
+- seliger-knyazha-seremo.geojson
+- seliger-topology-validation.json
+- README.md, PROBLEM_ROUTES.md
+
+EXCLUDED
+- .git/: restore with git clone/fetch --all.
+- node_modules/: restore with `cd sea-map && npm ci`.
+- dist/, build caches and logs: restore with `npm run build`.
+- Python virtual environments and __pycache__: create a venv and install
+  requirements.
+- .env/.env.local: secrets; copy committed .env.example files and set locally.
+- water-data/data/, *.osm.pbf and database dumps/volumes: large mutable data;
+  restore regional extracts with water-data/ingest/download_*.sh, then import.
+- Cloudflare binary/session/logs and quick-tunnel URL: install cloudflared and
+  create a new tunnel.
+- PR #102 experiment commit 3b583ca: present only in git history, not as a
+  recommended snapshot.
+
+NOTES
+- No live database content is included.
+- No heavyweight PBF is included.
+- No untracked secrets are included.
+- Snapshots are intentionally separate: they were never merged.
+- Last verified-stable Water Router: 80e9a27.
+- Current frontend+PostGIS tree: d2cb7f8 (vitest: 3 network timeouts in audit env).
+- Zip is rebuilt after this manifest; SHA256 lives in AQUAROUTE_SOURCE.zip.sha256
+  beside the archive, not inside it.
